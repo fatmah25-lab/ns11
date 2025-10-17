@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌿 نظام نَسمة - بوابة القراءات</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #c2e59c, #64b3f4);
+      font-family: "Tajawal", sans-serif;
+      text-align: center;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    h1 { margin-top: 20px; font-size: 28px; }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: inline-block;
+      margin: 20px;
+      padding: 20px;
+      width: 250px;
+    }
+    .label { font-size: 18px; color: #777; }
+    .value { font-size: 40px; font-weight: bold; margin-top: 10px; }
+    footer { margin-top: 30px; color: #444; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>🌿 نظام نَسمة الذكي</h1>
+
+  <div id="data">
+    <div class="card">
+      <div class="label">درجة الحرارة 🌡️</div>
+      <div class="value" id="temp">-- °C</div>
+    </div>
+    <div class="card">
+      <div class="label">نسبة الرطوبة 💧</div>
+      <div class="value" id="hum">-- %</div>
+    </div>
+    <div class="card">
+      <div class="label">جودة الهواء 🍃</div>
+      <div class="value" id="air">--</div>
+    </div>
+  </div>
+
+  <footer>تصميم وبرمجة 🌸 فريق مشروع نَسمة</footer>
+
+  <script>
+    const TOKEN = "Um5nF_tHLoSYOAbuElI_tEbE2TXGfDhe"; // ضع هنا الـ Blynk Auth Token الحقيقي
+
+    async function fetchData() {
+      try {
+        const t = await fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&v1`);
+        const h = await fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&v2`);
+        const a = await fetch(`https://blynk.cloud/external/api/get?token=${TOKEN}&v3`);
+
+        const temp = await t.text();
+        const hum = await h.text();
+        const air = await a.text();
+
+        document.getElementById("temp").innerText = temp + " °C";
+        document.getElementById("hum").innerText = hum + " %";
+        document.getElementById("air").innerText = air;
+      } catch (err) {
+        console.log("⚠️ فشل الاتصال بـ Blynk Cloud");
+      }
+    }
+
+    setInterval(fetchData, 3000);
+    fetchData();
+  </script>
+</body>
+</html>
